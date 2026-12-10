@@ -65,6 +65,18 @@ since a proof may hold no string at all and so got refused. Statements are affec
 PR's changed statement, which is code execution on the runner, and the hidden code is easy for a reviewer to miss.
 Fix: such a `'"'` / `'\"'` right after a word character is refused as ambiguous. Tests in `tests/test_biology_guard.py`.
 
+Same mismatch for raw strings: after a number or such a token, Lean reads `r"\"` as the raw string `\`, ending at the
+quote. The reader saw a name, then a plain string in which `\"` is an escape, so the code after it was blanked up to the
+next quote. A statement `def e := 0r"\"` / `#eval IO.println (2 + 3)` / `def d := "` ran its `#eval` under main's
+guard.py (Lean printed 5). Fix: `r"` / `r#"` in code right after a word character is refused. Test added.
+
+And for tokens that end in a prime. Lean's token table (1139 tokens with Mathlib, listed with Lean) has `∑'`, `∏'`,
+`⁻¹'`, `''`, `×'`, `Σ'`, `∘'`, `⊕'`, ... For Lean, `def a := ∑'"' "` is that token followed by the string `"' "`; for the
+reader it is a char literal `'"'` followed by the start of a string, which ran over a `#eval` line until a quote in a
+later comment. Main's guard.py passed it statically and Lean ran the `#eval`. Fix: a `'"'` / `'\"'` char literal is
+accepted only after a space or `( [ { , ⟨`. Test added. (No token in the table contains `--`, `/-` other than the doc
+comment openers `/--` and `/-!`, `"` or `«`; the ones with a backtick are banned anyway.)
+
 ## Full Lean battery (fixed guard): 28/28 as expected
 
 | case | verdict |
@@ -104,7 +116,8 @@ merged proof was always checked against main's statement. Good.
 ## Left open (recommendations, not done here)
 
 1. **The text checks are still the only barrier against code running at elaboration.** This was the fifth round of
-   text-check bypasses. The structural fix is to stop trusting anything printed by the process that elaborated the
+   text-check bypasses, and today's three holes were all one bug: `guard.py` reimplements Lean's lexer by hand, and
+   Mathlib's 1139-token table keeps adding edge cases. The structural fix is to stop trusting anything printed by the process that elaborated the
    submission. Compile it to an `.olean` (`lake env lean -o`) and ignore its output. Then replay its constants into
    a fresh environment in a separate trusted process, the way `leanchecker` (shipped in the toolchain) does: no
    `import` of the submission as code, so no initializers and no attribute-registered elaborators. Compare the

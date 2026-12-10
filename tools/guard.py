@@ -119,6 +119,11 @@ def strip_comments_and_strings(src, strings=None):
     r"..." / r#"..."# end only at a quote followed by as many # (a plain-string reading ended `r#"""#` early)."""
     out, i, n = [], 0, len(src)
     while i < n:
+        # (round 5) `r"` / `r#"` in code right after a word character: Lean may read a raw string there (after a number
+        # or a token such as `+ᵥ`: `0r"\"` is the raw string `\`), while this reader saw a name then a plain string in
+        # which `\"` does not end it, so code up to the next quote was blanked here and run by Lean. Ambiguous: refused.
+        if src[i] == "r" and i > 0 and (src[i - 1].isalnum() or src[i - 1] in "_'.!?") and re.match(r'r#*"', src[i:i + 300]):
+            return None
         if src[i] == "\u00ab":
             j = src.find("\u00bb", i + 1)
             if j < 0:
@@ -165,6 +170,10 @@ def strip_comments_and_strings(src, strings=None):
             i += 1
         elif src[i] == "'" and i + 2 < n and (src[i + 2] == "'" or (src[i + 1] == "\\" and i + 3 < n and src[i + 3] == "'")):
             # a char literal such as 'a' or '\n' (not a primed identifier like h')
+            # (round 5) Mathlib tokens end in a prime (`∑'`, `⁻¹'`, `''`, `×'`, `Σ'`): `∑'"'` is that token and then a
+            # string for Lean, a char literal here. A quote char literal is accepted only after a space or an opening.
+            if (src[i + 1] == '"' or src[i + 1:i + 3] == '\\"') and i > 0 and not (src[i - 1].isspace() or src[i - 1] in "([{,\u27e8"):
+                return None
             if i > 0 and (src[i - 1].isalnum() or src[i - 1] in "_'.!?"):
                 # (round 5) a token ending in a letter-like character (`ᵀ`, `+ᵥ`) is not an identifier: Lean reads the
                 # `'"'` after it as a char literal, while this reader took the `'` as a prime and the `"` as the start of a

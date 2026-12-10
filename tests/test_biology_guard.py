@@ -189,6 +189,14 @@ v = guard_static_statement(PID, "open Matrix\ninstance passT {W : Type} : HVAdd 
 ok(v["verdict"] == "rejected", f"round 5: a char literal '\"' after a token is not read as a string ({v['reason'][:60]})")
 v = guard_static_statement(PID, "def d : Char := '\"'\ntheorem statement : True := sorry\n")
 ok(v["verdict"] == "accepted", f"round 5: a plain char literal '\"' is still fine ({v['reason'][:60]})")
+v = guard_static_statement(PID, 'def e := 0r"\\"\n#eval 1\ndef d := "\ntheorem statement : True := sorry\n')
+ok(v["verdict"] == "rejected", f"round 5: r\"...\" after a number is not read as a name then a plain string ({v['reason'][:60]})")
+v = guard_static_statement(PID, 'def s : String := "hour" ++ r"raw\\"\ntheorem statement : True := sorry\n')
+ok(v["verdict"] == "accepted", f"round 5: plain and raw strings are still fine ({v['reason'][:60]})")
+v = guard_static_statement(PID, "def a := \u2211'\"' -- \"\n#eval 1\ndef d := \"\ntheorem statement : True := sorry\n")
+ok(v["verdict"] == "rejected", f"round 5: '\"' after a token ending in a prime (\u2211') is refused ({v['reason'][:60]})")
+v = guard_static_statement(PID, "def l : List Char := ['\"', '\\\"']\ndef c : Char := ('\"')\ntheorem statement : True := sorry\n")
+ok(v["verdict"] == "accepted", f"round 5: quote char literals after a space or an opening are fine ({v['reason'][:60]})")
 # ... and names that merely contain a banned word are still fine
 v = guard_static(PID, "theorem Foo.prefix_x : True := trivial\ntheorem hsorryless : True := trivial\n"
                       "theorem a.b.notation_c : True := trivial\nexample : (2:ℕ) + 2 = 4 := by norm_num\n")
