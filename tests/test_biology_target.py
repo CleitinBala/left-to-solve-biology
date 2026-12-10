@@ -113,5 +113,8 @@ ok("3) VERDICT=needs_review;;" in wf, "check.yml: exit 3 is needs_review (never 
 run = open(os.path.join(ROOT, "tools", "biology_run.sh"), encoding="utf-8").read()
 ok('"$dir/claim.json" "$out" ${problem:+"$problem"}' in run, "biology_run.sh passes the problem file to biology_claim.py")
 
+am = open(os.path.join(ROOT, ".github", "workflows", "automerge.yml"), encoding="utf-8").read()
+ok("needs a maintainer: no machine-readable target for this problem" in am and '"verdict": "needs_review"' in am,
+   "automerge.yml: a needs_review verdict gets its own status text, not 'not reproducible'")
 print("FAILED" if FAIL else "all ok")
 sys.exit(1 if FAIL else 0)

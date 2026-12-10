@@ -154,7 +154,7 @@ jobs:
           if [ "$KIND" = evidence ]; then
             # the evidence job's verdict for this exact head (written by the base branch's tools, never by the program)
             gh run download "$RUN_ID" --repo "$REPO" -n evidence-verdict -D verdict || { echo "no verdict for run $RUN_ID: left for a maintainer"; echo "no sandbox verdict for this run: re-run the check" > decision.txt; exit 0; }
-            python3 -I - "$SHA" "$ID" "$WHAT" <<'PY' || { echo "verdict is not 'reproducible' for this head: left for a maintainer"; echo "the sandbox verdict for this head is not reproducible (see the check's evidence job)" > decision.txt; exit 0; }
+            python3 -I - "$SHA" "$ID" "$WHAT" <<'PY' || { echo "verdict is not 'reproducible' for this head: left for a maintainer"; if grep -q '"verdict": "needs_review"' verdict/verdict.json; then echo "needs a maintainer: no machine-readable target for this problem" > decision.txt; else echo "the sandbox verdict for this head is not reproducible (see the check's evidence job)" > decision.txt; fi; exit 0; }
           import json, sys
           sha, pid, folder = sys.argv[1:4]
           pr = json.load(open("pr.json"))
