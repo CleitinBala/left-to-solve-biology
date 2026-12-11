@@ -1,0 +1,482 @@
+{
+ "generated_at": "2026-12-11T04:42:33Z",
+ "open": {
+  "and-net-attractive-cycle-local-negative-cycle": [
+   {
+    "at": "2026-12-10T21:27:54Z",
+    "by": "jaykobdetar",
+    "pr": 56
+   }
+  ],
+  "and-net-no-local-negative-cycle-no-fixed-point-min-dimension": [
+   {
+    "at": "2026-12-10T21:14:39Z",
+    "by": "thijsmissiaen",
+    "pr": 51
+   }
+  ],
+  "bd-reducers-of-fixation-exist": [
+   {
+    "at": "2026-12-10T20:44:42Z",
+    "by": "sobrien032",
+    "pr": 17
+   }
+  ],
+  "contact-process-z2-critical-rate-lower-bound": [
+   {
+    "at": "2026-12-10T22:09:57Z",
+    "by": "andreasfp96-stack",
+    "pr": 66
+   },
+   {
+    "at": "2026-12-10T22:37:37Z",
+    "by": "tugayabdulla",
+    "pr": 74
+   },
+   {
+    "at": "2026-12-11T02:43:39Z",
+    "by": "SpicyTrading",
+    "pr": 108
+   }
+  ],
+  "ctln-target-free-clique-smallest-counterexample": [
+   {
+    "at": "2026-12-10T20:24:43Z",
+    "by": "thijsmissiaen",
+    "pr": 5
+   },
+   {
+    "at": "2026-12-10T20:32:24Z",
+    "by": "BilgehanDavarci",
+    "pr": 9
+   },
+   {
+    "at": "2026-12-10T20:47:23Z",
+    "by": "theopavlove",
+    "pr": 20
+   },
+   {
+    "at": "2026-12-10T21:21:36Z",
+    "by": "jaykobdetar",
+    "pr": 54
+   },
+   {
+    "at": "2026-12-10T21:56:31Z",
+    "by": "wwise657",
+    "pr": 63
+   }
+  ],
+  "dna-codes-constant-gc-content": [
+   {
+    "at": "2026-12-10T21:48:07Z",
+    "by": "chambersmason",
+    "pr": 60
+   },
+   {
+    "at": "2026-12-11T01:13:16Z",
+    "by": "sobrien032",
+    "pr": 98
+   }
+  ],
+  "dna-edit-distance-codes-short": [
+   {
+    "at": "2026-12-10T21:34:10Z",
+    "by": "theopavlove",
+    "pr": 58
+   },
+   {
+    "at": "2026-12-10T21:48:15Z",
+    "by": "chambersmason",
+    "pr": 61
+   }
+  ],
+  "eden-fpp-time-constant-z2": [
+   {
+    "at": "2026-12-10T21:07:28Z",
+    "by": "brightburrow",
+    "pr": 47
+   }
+  ],
+  "ell-graph-suppressors-moran-bd": [
+   {
+    "at": "2026-12-10T20:30:16Z",
+    "by": "brightburrow",
+    "pr": 7
+   },
+   {
+    "at": "2026-12-10T20:48:06Z",
+    "by": "sobrien032",
+    "pr": 21
+   },
+   {
+    "at": "2026-12-10T20:50:09Z",
+    "by": "rterzini",
+    "pr": 23
+   },
+   {
+    "at": "2026-12-10T20:52:14Z",
+    "by": "thijsmissiaen",
+    "pr": 27
+   }
+  ],
+  "feliu-helmer-one-reversible-reaction-three-steady-states": [
+   {
+    "at": "2026-12-10T21:54:21Z",
+    "by": "theopavlove",
+    "pr": 62
+   }
+  ],
+  "glucose-insulin-sdm-global-stability": [
+   {
+    "at": "2026-12-10T21:05:41Z",
+    "by": "dreadloop",
+    "pr": 40
+   },
+   {
+    "at": "2026-12-10T22:51:27Z",
+    "by": "gabriellignelli",
+    "pr": 80
+   },
+   {
+    "at": "2026-12-11T04:41:37Z",
+    "by": "brightburrow",
+    "pr": 120
+   }
+  ],
+  "group-testing-hu-hwang-wang-cutoff": [
+   {
+    "at": "2026-12-10T21:24:24Z",
+    "by": "gabriellignelli",
+    "pr": 55
+   },
+   {
+    "at": "2026-12-10T22:23:19Z",
+    "by": "wwise657",
+    "pr": 68
+   },
+   {
+    "at": "2026-12-10T22:48:10Z",
+    "by": "ChaloupeMusic",
+    "pr": 77
+   },
+   {
+    "at": "2026-12-11T00:12:38Z",
+    "by": "NickPlaysCrypto",
+    "pr": 92
+   }
+  ],
+  "hexagonal-grid-firefighter-one-per-turn": [
+   {
+    "at": "2026-12-10T21:01:32Z",
+    "by": "theopavlove",
+    "pr": 35
+   },
+   {
+    "at": "2026-12-10T22:52:58Z",
+    "by": "gabriellignelli",
+    "pr": 81
+   }
+  ],
+  "hodgkin-huxley-fold-of-cycles": [
+   {
+    "at": "2026-12-11T03:51:44Z",
+    "by": "leandromusser",
+    "pr": 116
+   }
+  ],
+  "household-herd-immunity-hd-exceeds-hc": [
+   {
+    "at": "2026-12-10T22:12:34Z",
+    "by": "dreadloop",
+    "pr": 67
+   },
+   {
+    "at": "2026-12-10T23:46:19Z",
+    "by": "gabriellignelli",
+    "pr": 89
+   }
+  ],
+  "hp-2d-square-benchmark-100mers": [
+   {
+    "at": "2026-12-10T20:38:40Z",
+    "by": "andreasfp96-stack",
+    "pr": 14
+   }
+  ],
+  "klarner-constant-lattice-animals": [
+   {
+    "at": "2026-12-10T22:25:43Z",
+    "by": "rhadbangto",
+    "pr": 70
+   }
+  ],
+  "luria-delbruck-dsd-threshold": [
+   {
+    "at": "2026-12-10T20:11:35Z",
+    "by": "ChaloupeMusic",
+    "pr": 4
+   }
+  ],
+  "mackey-glass-decreasing-local-implies-global": [
+   {
+    "at": "2026-12-11T00:17:13Z",
+    "by": "jaykobdetar",
+    "pr": 93
+   }
+  ],
+  "max-number-of-ess": [
+   {
+    "at": "2026-12-10T21:20:00Z",
+    "by": "jaykobdetar",
+    "pr": 53
+   }
+  ],
+  "minimizer-density-lower-bound-dna": [
+   {
+    "at": "2026-12-10T20:02:33Z",
+    "by": "keddy24",
+    "pr": 3
+   },
+   {
+    "at": "2026-12-10T21:05:47Z",
+    "by": "sobrien032",
+    "pr": 41
+   },
+   {
+    "at": "2026-12-11T00:42:57Z",
+    "by": "rich2600",
+    "pr": 96
+   }
+  ],
+  "mp-distance-number-of-states": [
+   {
+    "at": "2026-12-11T03:02:32Z",
+    "by": "t-choudhury",
+    "pr": 112
+   }
+  ],
+  "multitype-final-size-detailed-balance-k3": [
+   {
+    "at": "2026-12-10T21:11:34Z",
+    "by": "dreadloop",
+    "pr": 49
+   },
+   {
+    "at": "2026-12-10T22:57:05Z",
+    "by": "gabriellignelli",
+    "pr": 82
+   },
+   {
+    "at": "2026-12-11T02:57:59Z",
+    "by": "brightburrow",
+    "pr": 111
+   }
+  ],
+  "n-site-phosphorylation-2n-1-steady-states": [
+   {
+    "at": "2026-12-10T22:09:55Z",
+    "by": "andreasfp96-stack",
+    "pr": 65
+   },
+   {
+    "at": "2026-12-10T22:32:30Z",
+    "by": "sobrien032",
+    "pr": 72
+   },
+   {
+    "at": "2026-12-11T00:20:15Z",
+    "by": "chambersmason",
+    "pr": 94
+   },
+   {
+    "at": "2026-12-11T01:55:07Z",
+    "by": "AkiRA-COM-FP",
+    "pr": 101
+   }
+  ],
+  "nimfa-sis-decay-complete-graph-bound": [
+   {
+    "at": "2026-12-10T20:45:11Z",
+    "by": "ChaloupeMusic",
+    "pr": 19
+   },
+   {
+    "at": "2026-12-10T22:46:33Z",
+    "by": "gabriellignelli",
+    "pr": 76
+   }
+  ],
+  "nk-model-uniform-local-maxima-growth-constant": [
+   {
+    "at": "2026-12-10T20:49:01Z",
+    "by": "andreasfp96-stack",
+    "pr": 22
+   },
+   {
+    "at": "2026-12-10T20:57:39Z",
+    "by": "jaykobdetar",
+    "pr": 29
+   }
+  ],
+  "oncolytic-virotherapy-abernathy-conjecture": [
+   {
+    "at": "2026-12-10T20:34:32Z",
+    "by": "brightburrow",
+    "pr": 10
+   }
+  ],
+  "perfect-phylogeny-local-obstructions-four-states": [
+   {
+    "at": "2026-12-11T03:02:40Z",
+    "by": "flevmas",
+    "pr": 113
+   }
+  ],
+  "persistent-phylogeny-1-dollo-complexity": [
+   {
+    "at": "2026-12-10T22:23:24Z",
+    "by": "mt211211",
+    "pr": 69
+   }
+  ],
+  "planar-mass-action-hilbert-number": [
+   {
+    "at": "2026-12-11T01:43:44Z",
+    "by": "chambersmason",
+    "pr": 99
+   },
+   {
+    "at": "2026-12-11T02:44:34Z",
+    "by": "sobrien032",
+    "pr": 109
+   }
+  ],
+  "prion-general-incidence-global-stability": [
+   {
+    "at": "2026-12-10T20:58:46Z",
+    "by": "theopavlove",
+    "pr": 32
+   },
+   {
+    "at": "2026-12-10T22:48:28Z",
+    "by": "gabriellignelli",
+    "pr": 78
+   }
+  ],
+  "random-edge-auso-semismooth-fitness-landscape": [
+   {
+    "at": "2026-12-10T20:38:28Z",
+    "by": "ChaloupeMusic",
+    "pr": 12
+   },
+   {
+    "at": "2026-12-10T23:54:15Z",
+    "by": "gabriellignelli",
+    "pr": 91
+   }
+  ],
+  "random-rna-max-base-pairs-constant": [
+   {
+    "at": "2026-12-09T22:34:18Z",
+    "by": "0jz",
+    "pr": 2
+   },
+   {
+    "at": "2026-12-10T20:45:08Z",
+    "by": "andreasfp96-stack",
+    "pr": 18
+   },
+   {
+    "at": "2026-12-10T22:00:38Z",
+    "by": "kernl",
+    "pr": 64
+   }
+  ],
+  "ranked-spr-hspr-diameter": [
+   {
+    "at": "2026-12-10T21:29:02Z",
+    "by": "jaykobdetar",
+    "pr": 57
+   }
+  ],
+  "ross-macdonald-waning-immunity-global-stability": [
+   {
+    "at": "2026-12-10T21:05:15Z",
+    "by": "theopavlove",
+    "pr": 38
+   },
+   {
+    "at": "2026-12-10T22:50:00Z",
+    "by": "gabriellignelli",
+    "pr": 79
+   }
+  ],
+  "sairs-global-stability-conjecture": [
+   {
+    "at": "2026-12-10T20:59:24Z",
+    "by": "andreasfp96-stack",
+    "pr": 33
+   }
+  ],
+  "semple-steel-threshold-six-states": [
+   {
+    "at": "2026-12-10T21:13:05Z",
+    "by": "jaykobdetar",
+    "pr": 50
+   },
+   {
+    "at": "2026-12-11T03:53:59Z",
+    "by": "sobrien032",
+    "pr": 117
+   }
+  ],
+  "sirs-nonmonotone-saturated-incidence-four-limit-cycles": [
+   {
+    "at": "2026-12-10T22:44:26Z",
+    "by": "thijsmissiaen",
+    "pr": 75
+   }
+  ],
+  "smoluchowski-self-similar-uniqueness": [
+   {
+    "at": "2026-12-10T21:05:48Z",
+    "by": "theopavlove",
+    "pr": 42
+   },
+   {
+    "at": "2026-12-10T23:48:06Z",
+    "by": "gabriellignelli",
+    "pr": 90
+   }
+  ],
+  "tanglegram-maximum-crossing-number": [
+   {
+    "at": "2026-12-10T20:36:57Z",
+    "by": "theopavlove",
+    "pr": 11
+   },
+   {
+    "at": "2026-12-10T20:41:04Z",
+    "by": "jeremyfo",
+    "pr": 16
+   },
+   {
+    "at": "2026-12-10T21:11:19Z",
+    "by": "jaykobdetar",
+    "pr": 48
+   },
+   {
+    "at": "2026-12-10T21:47:58Z",
+    "by": "chambersmason",
+    "pr": 59
+   },
+   {
+    "at": "2026-12-11T03:39:05Z",
+    "by": "ttoino",
+    "pr": 115
+   }
+  ]
+ },
+ "repo": "lefttosolve-bio/left-to-solve-biology",
+ "version": 1
+}
