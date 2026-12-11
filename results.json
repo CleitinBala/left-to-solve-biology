@@ -2,6 +2,19 @@
   "_doc": "Checked contributions to biology problems (lib/biology-core.ts BiologyResult). Regenerated from main by tools/biology_results.py (.github/workflows/writer.yml) after merges; a maintainer may add \"signed_off\": true or change \"summary\" on an entry, which later runs keep.",
   "results": [
     {
+      "problem": "contact-process-z2-critical-rate-lower-bound",
+      "verify": "certified",
+      "outcome": "certified",
+      "by": [
+        "andreasfp96-stack"
+      ],
+      "pr": 66,
+      "date": "2026-12-11",
+      "summary": "Certified enclosure [191/500, 2] of the quantity, re-run in the sandbox",
+      "path": "evidence/contact-process-z2-critical-rate-lower-bound/andreasfp96-stack-1/",
+      "commit": "8f2b5d6654665aa2f5f056c226be9fa89e1d049d"
+    },
+    {
       "problem": "ctln-target-free-clique-smallest-counterexample",
       "verify": "certified",
       "outcome": "certified",
@@ -65,6 +78,19 @@
       "summary": "Certified enclosure [0, 2167/5000] of the quantity, re-run in the sandbox",
       "path": "evidence/random-rna-max-base-pairs-constant/andreasfp96-stack-1/",
       "commit": "c444703a213b5d4bcef004a3469647a27ef456b1"
+    },
+    {
+      "problem": "random-rna-max-base-pairs-constant",
+      "verify": "certified",
+      "outcome": "certified",
+      "by": [
+        "kernl"
+      ],
+      "pr": 64,
+      "date": "2026-12-11",
+      "summary": "Certified enclosure [0, 4231/10000] of the quantity, re-run in the sandbox",
+      "path": "evidence/random-rna-max-base-pairs-constant/kernl-1/",
+      "commit": "0d08b45fbba9cc29f85bdfdbd3d982ffbbe19d08"
     }
   ]
 }
