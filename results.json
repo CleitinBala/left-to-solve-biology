@@ -67,6 +67,19 @@
       "commit": "4d1ef60d7997eb63e423578590ddcb3f4c7a1d15"
     },
     {
+      "problem": "eden-fpp-time-constant-z2",
+      "verify": "certified",
+      "outcome": "certified",
+      "by": [
+        "retiredrats"
+      ],
+      "pr": 179,
+      "date": "2026-12-11",
+      "summary": "Certified enclosure [0.328402, 0.503] of the quantity, re-run in the sandbox",
+      "path": "evidence/eden-fpp-time-constant-z2/retiredrats-1/",
+      "commit": "80742fd33d0d3c74e4ae8f48bcd39b5c600bed6a"
+    },
+    {
       "problem": "ell-graph-suppressors-moran-bd",
       "verify": "certified",
       "outcome": "certified",
