@@ -38,6 +38,7 @@ FORBIDDEN = [
     "macro", "macro_rules", "syntax", "elab", "elab_rules", "declare_syntax_cat", "notation",
     "infix", "infixl", "infixr", "prefix", "postfix", "initialize", "builtin_initialize",
     "run_cmd", "run_tac", "run_elab", "run_meta", "by_elab",
+    "notation3",  # (round 5) Mathlib's notation command (the lookahead keeps `notation` from matching it)
     "unif_hint",  # (round 2) a unification hint changes what the elaborator accepts as the statement's type
 ]
 # Patterns refused anywhere in the code, ported from the maths lane's tools/lint.py (site main): the meta-level API that
@@ -62,6 +63,43 @@ BANNED_NS_RE = [r"\bLean\b", r"\bMathlib\b", r"\bBatteries\b", r"\bAesop\b", r"\
 # @[positivity], @[aesop ... tactic], @[env_linter], ...). Such code can read this very file (the secret marker included)
 # and log a forged `#print axioms` report at the audit's position, or replace the #print axioms elaborator outright.
 # So only attributes that merely tag a theorem or a definition are accepted, in @[...] and in `attribute [...]`.
+# Word boundaries the way Lean's lexer sees them, not Python's `\w` (QA round 5, 10 Dec). Lean reads the longest token:
+# a symbol token from Mathlib's notation table may END in a character that Python counts as a word character (`ᵀ`,
+# `+ᵥ`, `∑'`, `ℝ≥0`, `→ₗ`), and a number or an identifier ends where a token starts (`x#eval`, `0axiom`). So `(M)ᵀ#eval`,
+# `() +ᵥIO.println` or `def a := x#print` hid #eval, IO, axiom, ... from every `(?<![\w.])`-style check, and a proof
+# forged the audit (a hidden #eval wrote a fake marker and a clean axiom report to stdout, then exited 0).
+# The rule now: a banned word is part of a longer name only when a plain ASCII identifier (dotted components each
+# starting with a letter or _) runs up to it from whitespace or the start of the file; anything else counts as the word.
+# After the word, Lean's own identifier characters (isIdRest in Init/Meta/Defs.lean) decide whether the name goes on.
+LEAN_ID_REST = ("A-Za-z0-9_'!?α-ωΑ-Ωϊ-ϻἀ-῾℀-⅏\U0001d49c-\U0001d59f"
+                "À-ÖØ-öø-ÿĀ-ſ₀-₉ₐ-ₜᵢ-ᵪⱼ")
+WORD_END = r"(?![%s])" % LEAN_ID_REST
+_ASCII_NAME_TAIL = re.compile(r"(?:^|(?<=\s))[A-Za-z_][A-Za-z0-9_'!?]*(?:\.[A-Za-z_][A-Za-z0-9_'!?]*)*\.?$")
+
+
+def inside_plain_name(code, pos):
+    """True when code[pos:] continues a plain ASCII identifier that starts after whitespace (or at the file start)."""
+    j = pos
+    while j > 0 and (code[j - 1].isascii() and (code[j - 1].isalnum() or code[j - 1] in "_'!?.")):
+        j -= 1
+    return j < pos and bool(_ASCII_NAME_TAIL.search(code[max(0, j - 1):pos] if j > 0 else code[:pos]))
+
+
+def find_words(pattern, code):
+    """The matches of `pattern` (a regex that starts at the word) not inside a longer plain name."""
+    return [m for m in re.finditer(pattern, code) if not inside_plain_name(code, m.start())]
+
+
+def _lean_bounds(pat):
+    """A pattern written with Python's \\b at its ends, as (regex without the leading \\b, needs a word start)."""
+    start = pat.startswith(r"\b")
+    core = pat[2:] if start else pat
+    if core.endswith(r"\b"):
+        core = core[:-2] + WORD_END
+    assert r"\b" not in core, pat
+    return core, start
+
+
 ATTR_OK = re.compile(r"^(local\s+|scoped\s+)?-?(simp|reducible|irreducible|instance|norm_cast|push_cast|ext|symm|refl|trans|"
                      r"gcongr|fun_prop|nolint\s+[A-Za-z_ ]+)(\s+(high|low|mid|default|\d{1,4}))?$")
 SET_OPTION_OK = re.compile(r"^(maxHeartbeats|maxRecDepth|synthInstance\.maxHeartbeats|synthInstance\.maxSize|"
@@ -81,6 +119,11 @@ def strip_comments_and_strings(src, strings=None):
     r"..." / r#"..."# end only at a quote followed by as many # (a plain-string reading ended `r#"""#` early)."""
     out, i, n = [], 0, len(src)
     while i < n:
+        # (round 5) `r"` / `r#"` in code right after a word character: Lean may read a raw string there (after a number
+        # or a token such as `+ᵥ`: `0r"\"` is the raw string `\`), while this reader saw a name then a plain string in
+        # which `\"` does not end it, so code up to the next quote was blanked here and run by Lean. Ambiguous: refused.
+        if src[i] == "r" and i > 0 and (src[i - 1].isalnum() or src[i - 1] in "_'.!?") and re.match(r'r#*"', src[i:i + 300]):
+            return None
         if src[i] == "\u00ab":
             j = src.find("\u00bb", i + 1)
             if j < 0:
@@ -127,7 +170,16 @@ def strip_comments_and_strings(src, strings=None):
             i += 1
         elif src[i] == "'" and i + 2 < n and (src[i + 2] == "'" or (src[i + 1] == "\\" and i + 3 < n and src[i + 3] == "'")):
             # a char literal such as 'a' or '\n' (not a primed identifier like h')
+            # (round 5) Mathlib tokens end in a prime (`∑'`, `⁻¹'`, `''`, `×'`, `Σ'`): `∑'"'` is that token and then a
+            # string for Lean, a char literal here. A quote char literal is accepted only after a space or an opening.
+            if (src[i + 1] == '"' or src[i + 1:i + 3] == '\\"') and i > 0 and not (src[i - 1].isspace() or src[i - 1] in "([{,\u27e8"):
+                return None
             if i > 0 and (src[i - 1].isalnum() or src[i - 1] in "_'.!?"):
+                # (round 5) a token ending in a letter-like character (`ᵀ`, `+ᵥ`) is not an identifier: Lean reads the
+                # `'"'` after it as a char literal, while this reader took the `'` as a prime and the `"` as the start of a
+                # string, so code up to the next quote was blanked here and run by Lean. Ambiguous: refused.
+                if src[i + 1] == '"' or src[i + 1:i + 3] == '\\"':
+                    return None
                 out.append(src[i]); i += 1
             else:
                 i += 4 if src[i + 1] == "\\" else 3
@@ -153,22 +205,24 @@ def static_problems(code, kind, pid, strings=()):
     # with no axiom at all. A proof states its own binders instead.
     if kind == "proof":
         for w in ("variable", "variables", "include", "omit"):
-            if re.search(r"(?<![\w.'!?])%s(?![\w'!?])" % w, code):
+            if find_words(w + WORD_END, code):
                 errs.append("forbidden in a proof: %s (put the binders in the theorem itself: the audit runs in this file's scope)" % w)
     for pat in BANNED_RE:
-        m = re.search(pat, code)
-        if m:
-            errs.append("forbidden: %s" % m.group(0).strip())
+        core, start = _lean_bounds(pat)
+        ms = find_words(core, code) if start else list(re.finditer(core, code))
+        if ms:
+            errs.append("forbidden: %s" % ms[0].group(0).strip())
     body = re.sub(r"(?m)^\s*import\s+\S+[^\n]*$", "", code)
     for pat in BANNED_NS_RE:
-        m = re.search(pat, body)
-        if m:
-            errs.append("forbidden outside the imports: %s (meta-level namespace, name literal or quotation)" % m.group(0))
+        core, start = _lean_bounds(pat)
+        ms = find_words(core, body) if start else list(re.finditer(core, body))
+        if ms:
+            errs.append("forbidden outside the imports: %s (meta-level namespace, name literal or quotation)" % ms[0].group(0))
     for m in re.finditer(r"@\[([^\]]*)\]", code):
         for a in m.group(1).split(","):
             if not ATTR_OK.match(a.strip()):
                 errs.append("attribute @[%s] is not allowed (only tags such as simp, reducible, instance, ext)" % a.strip()[:60])
-    for m in re.finditer(r"(?<![\w.'!?])attribute(?![\w'!?])(\s*\[([^\]]*)\])?", code):
+    for m in find_words(r"attribute" + WORD_END + r"(\s*\[([^\]]*)\])?", code):
         if m.group(1) is None:
             errs.append("attribute without [...] is not allowed")
             continue
@@ -178,19 +232,20 @@ def static_problems(code, kind, pid, strings=()):
     for w in FORBIDDEN:
         if kind == "statement" and w == "sorry":
             continue
-        if re.search(r"(?<![\w.'!?])%s(?![\w'!?])" % re.escape(w), code):
+        if find_words(re.escape(w) + WORD_END, code):
             errs.append("forbidden: %s" % w)
-    # Every `#` command (#eval, #exit, #print, ...): a proof needs none, and #exit would skip the audit.
-    for h in sorted(set(re.findall(r"(?<![\w.])#[A-Za-z_]\w*", code))):
+    # Every `#` command (#eval, #exit, #print, ...): a proof needs none, and #exit would skip the audit. Whatever comes
+    # before it: `x#eval` is the identifier x, then #eval.
+    for h in sorted(set(re.findall(r"#[A-Za-z_][%s]*" % LEAN_ID_REST, code))):
         errs.append("forbidden command: %s" % h)
-    if re.search(r"\beval%", code):
+    if "eval%" in code:
         errs.append("forbidden: eval%")
-    for m in re.finditer(r"\bset_option\s+([^\s]+)", code):
+    for m in find_words(r"set_option" + WORD_END + r"\s*([^\s]*)", code):
         if not SET_OPTION_OK.match(m.group(1)):
             errs.append("set_option %s is not allowed" % m.group(1))
     # Imports only as plain `import <module>` lines (the check below reads one module per line): no `public import`,
     # `meta import` or `import runtime` of the module system, which the line check would not see.
-    for m in re.finditer(r"(?<![\w.'!?])import(?![\w'!?])", code):
+    for m in find_words(r"import" + WORD_END, code):
         a, b = code.rfind("\n", 0, m.start()) + 1, code.find("\n", m.end())
         if not re.fullmatch(r"[ \t]*import[ \t]+[^\s]+[ \t]*", code[a:b if b >= 0 else len(code)]):
             errs.append("an import must be a line of its own: import <module>")
