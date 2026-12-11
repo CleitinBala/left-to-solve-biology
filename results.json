@@ -1,4 +1,31 @@
 {
   "_doc": "Checked contributions to biology problems (lib/biology-core.ts BiologyResult). Regenerated from main by tools/biology_results.py (.github/workflows/writer.yml) after merges; a maintainer may add \"signed_off\": true or change \"summary\" on an entry, which later runs keep.",
-  "results": []
+  "results": [
+    {
+      "problem": "ctln-target-free-clique-smallest-counterexample",
+      "verify": "certified",
+      "outcome": "certified",
+      "by": [
+        "thijsmissiaen"
+      ],
+      "pr": 5,
+      "date": "2026-12-11",
+      "summary": "Certified enclosure [6, 6] of the quantity, re-run in the sandbox",
+      "path": "evidence/ctln-target-free-clique-smallest-counterexample/thijsmissiaen-1/",
+      "commit": "113c0008bc5cb0ae55989b033f698f83a7ee51f2"
+    },
+    {
+      "problem": "minimizer-density-lower-bound-dna",
+      "verify": "certified",
+      "outcome": "certified",
+      "by": [
+        "keddy24"
+      ],
+      "pr": 3,
+      "date": "2026-12-11",
+      "summary": "Certified enclosure [439/1024, 439/1024] of the quantity, re-run in the sandbox",
+      "path": "evidence/minimizer-density-lower-bound-dna/keddy24-1/",
+      "commit": "3d0683e6747c2e5232849533dd750530756aeeec"
+    }
+  ]
 }
