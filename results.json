@@ -15,6 +15,19 @@
       "commit": "113c0008bc5cb0ae55989b033f698f83a7ee51f2"
     },
     {
+      "problem": "ell-graph-suppressors-moran-bd",
+      "verify": "certified",
+      "outcome": "certified",
+      "by": [
+        "brightburrow"
+      ],
+      "pr": 7,
+      "date": "2026-12-11",
+      "summary": "Certified enclosure [24, 24] of the quantity, re-run in the sandbox",
+      "path": "evidence/ell-graph-suppressors-moran-bd/brightburrow-1/",
+      "commit": "a0904a2e4c89346b7164f2859af5d3aa072aab2f"
+    },
+    {
       "problem": "minimizer-density-lower-bound-dna",
       "verify": "certified",
       "outcome": "certified",
