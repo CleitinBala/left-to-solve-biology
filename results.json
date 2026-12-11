@@ -15,6 +15,19 @@
       "commit": "113c0008bc5cb0ae55989b033f698f83a7ee51f2"
     },
     {
+      "problem": "eden-fpp-time-constant-z2",
+      "verify": "certified",
+      "outcome": "certified",
+      "by": [
+        "brightburrow"
+      ],
+      "pr": 47,
+      "date": "2026-12-11",
+      "summary": "Certified enclosure [0.3201, 0.4785] of the quantity, re-run in the sandbox",
+      "path": "evidence/eden-fpp-time-constant-z2/brightburrow-1/",
+      "commit": "b9e6124681f2b142d386f2f495e5d74d103ca564"
+    },
+    {
       "problem": "ell-graph-suppressors-moran-bd",
       "verify": "certified",
       "outcome": "certified",
@@ -39,6 +52,19 @@
       "summary": "Certified enclosure [439/1024, 439/1024] of the quantity, re-run in the sandbox",
       "path": "evidence/minimizer-density-lower-bound-dna/keddy24-1/",
       "commit": "3d0683e6747c2e5232849533dd750530756aeeec"
+    },
+    {
+      "problem": "random-rna-max-base-pairs-constant",
+      "verify": "certified",
+      "outcome": "certified",
+      "by": [
+        "andreasfp96-stack"
+      ],
+      "pr": 18,
+      "date": "2026-12-11",
+      "summary": "Certified enclosure [0, 2167/5000] of the quantity, re-run in the sandbox",
+      "path": "evidence/random-rna-max-base-pairs-constant/andreasfp96-stack-1/",
+      "commit": "c444703a213b5d4bcef004a3469647a27ef456b1"
     }
   ]
 }
