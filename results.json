@@ -6,6 +6,19 @@
       "verify": "certified",
       "outcome": "certified",
       "by": [
+        "SpicyTrading"
+      ],
+      "pr": 108,
+      "date": "2026-12-11",
+      "summary": "Certified enclosure [389/1000, 2] of the quantity, re-run in the sandbox",
+      "path": "evidence/contact-process-z2-critical-rate-lower-bound/SpicyTrading-1/",
+      "commit": "43a3535f15ea68b9a70418f6541248a4c42ab28c"
+    },
+    {
+      "problem": "contact-process-z2-critical-rate-lower-bound",
+      "verify": "certified",
+      "outcome": "certified",
+      "by": [
         "andreasfp96-stack"
       ],
       "pr": 66,
